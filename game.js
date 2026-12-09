@@ -233,14 +233,30 @@
   }
 
   // ---------- 연습 모드: 뒤로가기 / 앞으로가기 ----------
-  function undo() {
-    if (mode !== 'practice' || !history.length) return;
+  function removeLast() {
     const last = history.pop();
     board[last.idx] = EMPTY;
-    redoStack.push(last);
     if (stoneEls[last.idx]) { stoneEls[last.idx].remove(); delete stoneEls[last.idx]; }
+    return last;
+  }
+
+  // 뒤로가기: 연습은 1수, 2인은 1수, 컴퓨터 대결은 (컴퓨터 수 + 내 수) 를 되돌림
+  function undo() {
+    if (!mode || !history.length) return;
+    removeGhost();
+    if (mode === 'practice') {
+      redoStack.push(removeLast());
+    } else if (mode === 'pvp') {
+      turn = removeLast().color;
+    } else {
+      if (aiThinking) { currentGameId++; aiThinking = false; } // 생각 중이면 취소
+      if (history[history.length - 1].color === WHITE) removeLast();
+      if (history.length) removeLast();
+      turn = BLACK;
+    }
     if (gameOver) {
       gameOver = false;
+      overlayEl.classList.add('hidden');
       Object.values(stoneEls).forEach(el => el.classList.remove('win'));
     }
     markLast(false);
@@ -274,7 +290,7 @@
       mode === 'practice' ? '연습 모드' :
       '컴퓨터 대결 · ' + LEVEL_NAMES[level];
     document.querySelectorAll('.practice-only').forEach(el => el.classList.toggle('hidden', mode !== 'practice'));
-    $('closeBtn').textContent = mode === 'practice' ? '판 보기 / 되돌리기' : '판 보기';
+    $('closeBtn').textContent = '판 보기 / 되돌리기';
 
     menuEl.classList.add('hidden');
     gameEl.classList.remove('hidden');
@@ -322,7 +338,7 @@
   $('overlayMenuBtn').addEventListener('click', showMenu);
 
   document.addEventListener('keydown', (e) => {
-    if (mode !== 'practice') return;
+    if (!mode) return;
     if (e.key === 'ArrowLeft') undo();
     if (e.key === 'ArrowRight') redo();
   });
