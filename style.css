@@ -241,3 +241,55 @@ body {
   .ctrl-btn { min-width: 0; padding: 9px 12px; font-size: 0.9rem; }
   .board-wrap { padding: 6px; }
 }
+
+/* ---------- 기보 ---------- */
+.records-open-btn { margin-top: 18px; width: 100%; max-width: 380px; }
+.records { width: 100%; max-width: 520px; display: flex; flex-direction: column; align-items: center; }
+.record-list { list-style: none; padding: 0; margin: 0 0 8px; width: 100%; display: flex; flex-direction: column; gap: 10px; }
+.record-item {
+  display: flex; align-items: center; gap: 10px;
+  background: rgba(255,255,255,0.08); border-radius: 12px; padding: 12px 14px;
+}
+.record-info { flex: 1; min-width: 0; }
+.record-title { font-weight: 700; }
+.record-meta { font-size: 0.85rem; color: #bbb; margin-top: 3px; }
+.record-item .btn { padding: 8px 12px; font-size: 0.9rem; }
+.record-item .del-btn { background: #e9c3bd; box-shadow: 0 3px 0 #a9655a; }
+
+/* 복기 화면의 수 번호 */
+.stone .num {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: calc(var(--stone-size) * 0.42);
+  font-weight: 700;
+  line-height: 1;
+}
+.stone.black .num { color: #fff; }
+.stone.white .num { color: #111; }
+.stone.has-num.last::after { display: none; }
+.stone.has-num.last { outline: 3px solid var(--accent); outline-offset: 1px; }
+.board.replay { cursor: default; }
+
+.toast {
+  position: fixed; left: 50%; bottom: 32px; transform: translateX(-50%);
+  background: rgba(20,20,20,0.92); color: #fff; padding: 10px 18px;
+  border-radius: 999px; z-index: 200; font-size: 0.95rem;
+  animation: fade-in 0.2s ease-out;
+}
+
+.picker-box { max-width: 380px; width: 90vw; }
+.picker-title { font-size: 1.3rem; font-weight: 800; }
+.picker-info { font-size: 0.9rem; color: #6b5532; margin: 6px 0 16px; }
+.picker-levels { margin-top: 14px; }
+.picker-cancel { margin-top: 18px; background: #ddd; box-shadow: 0 3px 0 #999; }
+
+/* 차례 표시 배지 */
+.status {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.12);
+  transition: background 0.25s, color 0.25s;
+}
+.status.turn-black { background: #111; color: #fff; box-shadow: 0 0 0 2px #888; }
+.status.turn-white { background: #fafafa; color: #111; box-shadow: 0 0 0 2px #888; }
+.status.turn-black .dot { border-color: #fff; }
