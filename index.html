@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>오목 게임</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <h1 class="title">오목</h1>
+
+    <!-- 메뉴 화면 -->
+    <section id="menu" class="menu">
+      <p class="subtitle">모드를 선택하세요</p>
+      <div class="mode-buttons">
+        <button class="btn mode-btn" data-mode="pvp">
+          <span class="mode-name">2인 대전</span>
+          <span class="mode-desc">흑돌과 백돌을 번갈아 둡니다</span>
+        </button>
+        <button class="btn mode-btn" data-mode="practice">
+          <span class="mode-name">연습 모드</span>
+          <span class="mode-desc">흑돌만 두며 뒤로가기 / 앞으로가기</span>
+        </button>
+        <button class="btn mode-btn" data-mode="ai">
+          <span class="mode-name">컴퓨터와 대결</span>
+          <span class="mode-desc">난이도를 골라 컴퓨터와 겨룹니다</span>
+        </button>
+      </div>
+
+      <div id="levelSelect" class="level-select hidden">
+        <p class="subtitle">난이도를 선택하세요</p>
+        <div class="level-buttons">
+          <button class="btn level-btn" data-level="1">하수</button>
+          <button class="btn level-btn" data-level="2">중수</button>
+          <button class="btn level-btn" data-level="3">고수</button>
+          <button class="btn level-btn" data-level="4">최고수</button>
+        </div>
+        <p class="hint">플레이어는 흑돌(선공), 컴퓨터는 백돌입니다.</p>
+      </div>
+    </section>
+
+    <!-- 게임 화면 -->
+    <section id="game" class="game hidden">
+      <div class="status-bar">
+        <span id="modeLabel" class="mode-label"></span>
+        <span id="status" class="status"></span>
+      </div>
+
+      <div class="board-wrap">
+        <div id="board" class="board"></div>
+      </div>
+
+      <div class="controls">
+        <button id="undoBtn" class="btn ctrl-btn practice-only">◀ 뒤로가기</button>
+        <button id="redoBtn" class="btn ctrl-btn practice-only">앞으로가기 ▶</button>
+        <button id="restartBtn" class="btn ctrl-btn">새 게임</button>
+        <button id="menuBtn" class="btn ctrl-btn">메뉴</button>
+      </div>
+    </section>
+
+    <!-- 승리 메시지 -->
+    <div id="overlay" class="overlay hidden">
+      <div class="result-box">
+        <div id="resultTitle" class="result-title">승리</div>
+        <div id="resultText" class="result-text"></div>
+        <div class="result-buttons">
+          <button id="againBtn" class="btn">다시 하기</button>
+          <button id="closeBtn" class="btn">판 보기</button>
+          <button id="overlayMenuBtn" class="btn">메뉴</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="ai.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
